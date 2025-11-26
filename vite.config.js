@@ -6,6 +6,7 @@ export default defineConfig((command, mode) => {
   const env = loadEnv(mode, process.cwd(), "")
 
   console.log(env.VITE_DEBUG)
+  console.log(env.VITE_BACKEND_HOST)
 
   return {
     plugins: [react()],
@@ -13,7 +14,7 @@ export default defineConfig((command, mode) => {
     ...(env.VITE_DEBUG === "true" && {
       proxy: {
         "/api": {
-          target: "http://localhost:8000",
+          target: env.VITE_BACKEND_HOST,
           changeOrigin: true,
           secure: false
         }
